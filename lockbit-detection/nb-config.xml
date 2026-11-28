@@ -1,0 +1,11 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Event 7 (ImageLoad): baseline DLL loads by the Windows Event Log service host (LockBit Event Log terminate/ransomware pre-encryption watch) -->
+    <RuleGroup name="" groupRelation="or">
+      <ImageLoad onmatch="include">
+        <Image condition="end with">svchost.exe</Image>
+      </ImageLoad>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>
