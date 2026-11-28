@@ -24,8 +24,6 @@ Detection support artifacts for T1562.002-adjacent pre-encryption behaviour: ran
 
 \- \*\*Baseline result:\*\* `wevtsvc.dll` — signed, `Microsoft Windows`, signature \*\*Valid\*\*
 
-\- \*\*Baseline SHA256:\*\* `\[paste your actual hash from the run]`
-
 \- Verified the config produced Event 7 records for the service host on startup and during a forced service restart
 
 
@@ -34,5 +32,5 @@ Detection support artifacts for T1562.002-adjacent pre-encryption behaviour: ran
 
 
 
-Alert on any Event 7 for `svchost.exe` hosting EventLog where the loaded DLL is \*\*unsigned\*\*, or signed by a non-Microsoft publisher, or the path is not `C:\\Windows\\System32\\`. The baseline hash above is the known-good reference; anything deviating gets triaged against the LockBit pre-encryption playbooks.
+Alert on any Event 7 for `svchost.exe` hosting EventLog where the loaded DLL is \*\*unsigned\*\*, or signed by a non-Microsoft publisher, or the path is not `C:\\Windows\\System32\\`. The signed Microsoft baseline above is the known-good reference; anything deviating gets triaged against the LockBit pre-encryption playbooks.
 
