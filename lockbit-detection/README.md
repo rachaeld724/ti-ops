@@ -1,6 +1,10 @@
 # LockBit 3.0 - Event Log service DLL baseline
 
-Notes and config from a detection baseline I ran for LockBit 3.0 pre-encryption behaviour. LockBit 3.0 has been observed stopping the EventLog service and clearing event logs to blind logging before impact (T1562.002 - see MITRE ATT&CK S1202 and CISA/FBI advisory AA23-165A), so I wanted a baseline of what normally loads into that service host so anything weird stands out later.
+Notes and config from a detection baseline exercise. The scenario comes from a training report: it describes ransomware injecting a replacement DLL into the Event Log service host (svchost.exe) to blind logging, which is why I baseline what normally loads into that service host. For real-world LockBit 3.0 behaviour, public reporting documents the family deleting log files on targeted systems (T1685.005, Clear Windows Event Logs) - that is a different technique from the injection in the training scenario, and my baseline does not detect it.
+
+Sources I checked:
+- MITRE ATT&CK LockBit 3.0 (S1202): https://attack.mitre.org/software/S1202/
+- CISA/FBI advisory AA23-165A (LockBit 3.0): https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a
 
 **What's in here**
 
