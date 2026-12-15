@@ -1,6 +1,6 @@
 # LockBit 3.0 - Event Log service DLL baseline
 
-Notes and config from a detection baseline I ran for LockBit 3.0 pre-encryption behaviour. One of the things ransomware like LockBit does before encrypting is mess with the Windows Event Log service (the DLL behind it is wevtsvc.dll), so I wanted a baseline of what normally loads into that service host so anything weird stands out later.
+Notes and config from a detection baseline I ran for LockBit 3.0 pre-encryption behaviour. LockBit 3.0 has been observed stopping the EventLog service and clearing event logs to blind logging before impact (T1562.002 - see MITRE ATT&CK S1202 and CISA/FBI advisory AA23-165A), so I wanted a baseline of what normally loads into that service host so anything weird stands out later.
 
 **What's in here**
 
