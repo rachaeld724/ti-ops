@@ -13,8 +13,8 @@ The point of the pipeline is a gate: only current, higher-confidence indicators 
 | Indicator type | Gate rule |
 |---|---|
 | File hashes | Minimum 3 VirusTotal vendor detections |
-| IPs / domains | Recency and source-reliability threshold |
-| All | False-positive tags excluded upstream; 30-day expiry; deduplication before export |
+| IPs / domains | Recency and source-reliability threshold (production policy - this sanitized build applies the hash gate to all types) |
+| All | False-positive tags excluded upstream; deduplication before export |
 
 The production build also adds enrichment caching and a work queue - the free VirusTotal tier caps at ~500 lookups/day, so bulk re-enrichment is never viable; new indicators get enriched, known ones come from cache.
 
